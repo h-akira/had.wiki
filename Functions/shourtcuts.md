@@ -1,0 +1,2 @@
+# had.shourtcuts
+## render()
