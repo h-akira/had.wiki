@@ -7,7 +7,7 @@ AWSにおけるサーバーレスアプリケーションの開発からデプ�
 
 ## 構成
 HADおよびHADにより構築されるアプリケーションの構成の概要は下記のとおりである。  
-![HAD構成](./images/sstructure.png)  
+![HAD構成](images/structure.png)  
 HADによりCloudFormationのスタックを作成し、
 API GatewayとLambdaを構築する。
 LambdaのソースコードはHADにより自動生成される。
@@ -17,4 +17,4 @@ HADの外で構築するのが基本であるが、
 HADの管理下に加えることもできる。
 
 ## 使用方法
-- [環境構築](./setup.md)
+- [環境構築](setup.md)
