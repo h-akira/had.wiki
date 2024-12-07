@@ -10,11 +10,11 @@ HADおよびHADにより構築されるアプリケーションの構成の概�
 ![HAD構成](images/structure.png)  
 HADによりCloudFormationのスタックを作成し、
 API GatewayとLambdaを構築する。
-LambdaのソースコードはHADにより自動生成される。
+LambdaのソースコードもHADにより自動生成である。
 CloudFrontやDynamoDB, Cognitoなどその他のサービスは
 HADの外で構築するのが基本であるが、
 オプションで任意のyamlファイルをCloudFormationのテンプレートに追加することで
 HADの管理下に加えることもできる。
 
 ## 使用方法
-- [環境構築](setup.md)
+- [環境構築](/h-akira/had/wiki/setup.md)
