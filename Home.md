@@ -17,5 +17,6 @@ HADの外で構築するのが基本であるが、
 HADの管理下に加えることもできる。
 
 ## 使用方法
+（以下執筆中）
 - [環境構築](https://github.com/h-akira/had/wiki/setup)
 - [プロジェクト開始](https://github.com/h-akira/had/wiki/start.md)
