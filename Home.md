@@ -1,4 +1,4 @@
-# HAD Wiki
+# HAD
 ## 概要
 HAD（h-akira AWS Deployer）は、
 AWSにおけるサーバーレスアプリケーションの開発からデプロイまでを行うフレームワークである。
@@ -13,7 +13,7 @@ API GatewayとLambdaを構築する。
 LambdaのソースコードもHADにより自動生成である。
 CloudFrontやDynamoDB, Cognitoなどその他のサービスは
 HADの外で構築するのが基本であるが、
-オプションで任意のyamlファイルをCloudFormationのテンプレートに追加することで
+CloudFormationのYAMLを生成するクラスに追記することで
 HADの管理下に加えることもできる。
 
 ## 使用方法

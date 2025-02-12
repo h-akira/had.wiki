@@ -3,14 +3,25 @@
 下記を確認してから次にすすむこと:
 - 開発環境がLinuxまたはMacOSである
 - `awscli`がインストールされている（認証もできている）
+```
+aws --version
+```
 
 ## 新規プロジェクトの作成
 まず、下記のコマンドを実行して案内に従ってプロジェクトを作成する。
 なお、途中でS3バケット名を求められるので、予め作成しておくことを推奨する（バケット名は全世界でユニークである必要がある）。
 ```
 had-admin.py -s
+
+# ===== Start Project =====
+# Enter project name (Generate a directory with this name): HogeProject
+# Enter S3 bucket name (It is recommended that it be created in advance.): hoge-bucket
+# Enter stack name (This will be included in the resource name): hoge
+# Enter environment name (Default is 'stg'. This will be included in the resource name):
+# Enter Python version (Default is 3.12):
+# Creating project...
 ```
-これにより生成される階層構造は下記の通り（`HogeProject`の部分は任意）:
+これにより生成される階層構造は下記の通り（`HogeProject`と`3.12`は入力次第）:
 ```
 HogeProject
 ├── HogeProject -> build/project/python/lib/python3.12/site-packages
@@ -50,20 +61,22 @@ HogeProject
 - このライブラリがLambdaによる処理の大部分を担う
 -   Lambdaに直接書くコードは定形の最低限にして大部分の処理をライブラリで行うのが基本思想
 #### `build/project/templates`
-- テンプレートの格納先
+- [Jinja2](https://jinja.palletsprojects.com/en/stable/)のテンプレートの格納先
 #### `latest_version.json`
 - S3に格納される`project`, `handler`, `external`の最新バージョンを記録するファイル
-- `CloudFormation`のYAMLファイルを生成する際に参照される
+- `had-admin.py`の`-a/--hadlers2s3`, `-p/--project2s3`, `-e/--ecternal2s3`オプションを実行した際に自動で生成/更新されるため通常は直接操作しない
+- `had-admin.py`の` -Y/--generate-cfn-yaml`オプションで`CloudFormation`のYAMLファイルを生成する際に`settings.json`で`version`を`latest`としていれば参照される
 #### `pip.sh`
 - 初回実行時（`python.sh`含む）に仮想環境を構築し、二回目以降はその仮想環境を利用してpipを実行するスクリプト
-- `./pip.sh install`のみ通常とは異なり、`pip install -t build/external/python/lib/python3.12/site-packages`が実行される
+- `./pip.sh install`のみ通常のpipとは異なり、`pip install -t build/external/python/lib/python3.12/site-packages`が実行される
 - `./pip.sh install2`では上記に加えて単に`pip install`も行われる（こうすることで`./pip.sh freeze`に反映される）
 #### `python.sh`
 - 初回実行時（`pip.sh`含む）に仮想環境を構築し、二回目以降はその仮想環境を利用してpythonを実行するスクリプト
 #### `settings.json`
 - 構築用の設定ファイル
-- `had-admin`の`-s`以外のオプション実行時に引数としてこのファイルを指定する
-- 設定ファイルとしては他に`HogeProject/project/settings.py`があるがこちらはプロジェクト用
+- `had-admin`の`-s/start-project`以外のオプション実行時に引数としてこのファイルを指定する
+- 設定ファイルとしては他に`HogeProject/project/settings.py`があるがそれはプロジェクト用
+- 一部の項目は`settings.json`と`HogeProject/project/settings.py`で重複しており、異なる値を設定すると予期せぬ動作をする可能性がある
 #### `templates`
 - シンボリックリンク（`build/project/templates`）
 - 開発時に直接操作されるため配置
