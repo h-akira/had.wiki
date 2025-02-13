@@ -50,7 +50,7 @@ HogeProject
 ### 各ファイル/フォルダーの概要
 #### `HogeProject`
 - シンボリックリンク（`build/project/python/lib/python3.12/site-packages`）
-- 開発時に直接操作されるため配置
+- 開発時に頻繁に操作するため配置
 #### `build/external/python/lib/python3.12/site-packages`
 - 外部ライブラリの格納先
 - `pip.sh`を用いてインストールするとここに格納される
