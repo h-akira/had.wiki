@@ -38,6 +38,7 @@ HogeProject
 │       │       └── python3.12
 │       │           └── site-packages
 │       │               └── project
+│       │                   ├── cfn.py
 │       │                   └── settings.py
 │       └── templates
 ├── latest_version.json
@@ -46,7 +47,7 @@ HogeProject
 ├── settings.json
 └── templates -> build/project/templates
 ```
-### 各ファイルの説明
+### 各ファイル/フォルダーの概要
 #### `HogeProject`
 - シンボリックリンク（`build/project/python/lib/python3.12/site-packages`）
 - 開発時に直接操作されるため配置
@@ -59,7 +60,18 @@ HogeProject
 #### `build/project/python/lib/python3.12/site-packages`
 - プロジェクトのライブラリの格納先
 - このライブラリがLambdaによる処理の大部分を担う
--   Lambdaに直接書くコードは定形の最低限にして大部分の処理をライブラリで行うのが基本思想
+- Lambdaに直接書くコードは定形の最低限にして大部分の処理をライブラリで行うのが基本思想
+#### `build/project/python/lib/python3.12/site-packages/settings.py`
+- プロジェクトの設定ファイル
+- アプリのパスのルーティングもここで行う（つまりプロジェクトの`urls.py`相当のこともしている）
+  - 将来的にアプリのパスのルーティングは独立した`urls.py`に分離する可能性がある
+#### `build/project/python/lib/python3.12/site-packages/cfn.py`
+- このファイルに`MyTemplate`クラスが存在する時、クラウドフォーメーションのYAMLファイルを生成するクラスが上書きされる。
+- このクラスは主に下記の三つの要素からなる:
+  1. YAMLの雛形となる変数（置換フィールド`{}`を含む文字列）
+  1. kwargsとなる辞書型を作るメソッド
+  1. 上記辞書型を用いてformatメソッドでYAMLの文字列を生成するメソッド
+- 上記の1と2を上書きすることで柔軟にYAMLを生成できる
 #### `build/project/templates`
 - [Jinja2](https://jinja.palletsprojects.com/en/stable/)のテンプレートの格納先
 #### `latest_version.json`
