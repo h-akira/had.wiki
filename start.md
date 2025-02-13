@@ -70,8 +70,8 @@ HogeProject
 - このクラスは主に下記の三つの要素からなる:
   1. YAMLの雛形となる変数（置換フィールド`{}`を含む文字列）
   1. kwargsとなる辞書型を作るメソッド
-  1. 上記辞書型を用いてformatメソッドでYAMLの文字列を生成するメソッド
-- 上記の1と2を上書きすることで柔軟にYAMLを生成できる
+  1. kwargsを用いてformatメソッドでYAMLの文字列を生成するメソッド
+- 上記のiとiiを上書きすることで柔軟にYAMLを生成できる
 #### `build/project/templates`
 - [Jinja2](https://jinja.palletsprojects.com/en/stable/)のテンプレートの格納先
 #### `latest_version.json`
